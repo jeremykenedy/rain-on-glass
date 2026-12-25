@@ -5,6 +5,8 @@
 
 <p align="center">An animated rain-on-glass screensaver for Fire TV, Android TV, and Google TV. No ads, analytics, or tracking.</p>
 
+<p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#install-all-screensavers">Screensavers</a>.</p>
+
 <p align="center">
   <a href="https://github.com/jeremykenedy/rain-on-glass/releases"><img src="https://img.shields.io/github/downloads/jeremykenedy/rain-on-glass/total?label=downloads" alt="GitHub release downloads"></a>
   <a href="https://github.com/jeremykenedy/rain-on-glass/releases/latest"><img src="https://img.shields.io/github/v/release/jeremykenedy/rain-on-glass?label=release" alt="Latest release"></a>
