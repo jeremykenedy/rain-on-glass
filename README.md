@@ -73,7 +73,7 @@ After installation, choose Rain on Glass in the device's screensaver settings. T
 
 ## Configuration
 
-Open Rain on Glass settings from the app list or the device's screensaver settings. Changes apply the next time the dream starts. Each choice includes Random; the master toggle randomizes all options at startup.
+Open Rain on Glass settings from the app list or the device's screensaver settings. Changes apply the next time Preview or the screensaver starts. Random applies to lighting, density, speed, distant light and focus. Additional controls use the choices you select.
 
 See the [complete option and provider reference](docs/CONFIGURATION.md) for defaults, allowed values and host integration.
 
@@ -101,7 +101,7 @@ python3 scripts/check-docs.py
 python3 scripts/check-privacy.py
 ```
 
-Owned option resolution, settings validation and droplet simulation have 100% line and branch coverage. Android framework lifecycle, graphics APIs, and system screensaver selection are validated separately on the emulator. Read [building](docs/BUILDING.md), [testing](docs/TESTING.md), and [CI](docs/CI.md).
+Owned option resolution, settings validation and droplet simulation have 100% line and branch coverage. Native rendering and Android screensaver behavior have separate checks and limits. Read [building](docs/BUILDING.md), [testing](docs/TESTING.md), and [CI](docs/CI.md).
 
 ## Documentation
 
