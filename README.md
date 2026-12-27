@@ -46,8 +46,8 @@ The app requests no network permission and has no ads, analytics, telemetry, cra
 
 | Feature | What it does | Guide |
 | --- | --- | --- |
-| Refractive rain | Moving glass beads and runoff over bundled city environments | [Scene and options](docs/CONFIGURATION.md) |
-| Personal settings | Choose lighting, density, speed, glow and focus, or randomize them | [Configuration](docs/CONFIGURATION.md) |
+| Refractive rain | Merging drops, wind, five rain types and runoff over city or personal backgrounds | [Scene and options](docs/CONFIGURATION.md) |
+| Personal settings | Adjust glass, Gaussian blur, refraction, color, brightness and frame rate | [Configuration](docs/CONFIGURATION.md) |
 | Native screensaver | Remote settings, preview, offline credits and DreamService playback | [Device verification](docs/VERIFICATION.md) |
 | Host integration | Query and update the app-owned settings provider | [Provider contract](docs/CONFIGURATION.md) |
 
@@ -57,7 +57,7 @@ The app requests no network permission and has no ads, analytics, telemetry, cra
 - A computer with Python 3 and Android Debug Bridge (ADB) for CLI installation.
 - Android SDK platform 36 and build-tools 36.0.0 to build from source.
 
-Version 1.1.0 was checked on a Fire TV AFTDEC012E/API 30 and a Google TV API 34 emulator at 1920x1080. The physical high-density preset presented 30.24 frames per second after warmup; ordinary automatic idle, reboot and other physical models remain untested. See [verification notes](docs/VERIFICATION.md).
+Version 1.2.0 was reviewed on a Google TV API 34 emulator at 1920x1080. See [verification notes](docs/VERIFICATION.md) for the current build and historical physical TV checks.
 
 ## Installation
 
@@ -81,13 +81,13 @@ See the [complete option and provider reference](docs/CONFIGURATION.md) for defa
 
 <table>
   <tr>
-    <td><img src="art/screenshots/physical-night-preview.png" alt="Physical Fire TV night rain preview" width="320"></td>
-    <td><img src="art/screenshots/physical-overcast-dream.png" alt="Physical Fire TV overcast selected screensaver" width="320"></td>
-    <td><img src="art/screenshots/credits-api34-credits.png" alt="Offline credits on the API 34 emulator" width="320"></td>
+    <td><img src="art/screenshots/rain-preview-v1.2.0-code3-api34.png" alt="Night rain with visible refractive droplets on API 34" width="320"></td>
+    <td><img src="art/screenshots/rain-later-v1.2.0-code3-api34.png" alt="The same rain scene after drops have moved" width="320"></td>
+    <td><img src="art/screenshots/rain-settings-v1.2.0-code3-api34.png" alt="Rain and glass controls on the API 34 emulator" width="320"></td>
   </tr>
 </table>
 
-Current 1.1.0 captures: the first two show the physical Fire TV; credits use the API 34 emulator. See the [full native gallery](docs/SCREENSHOTS.md) and [verification limits](docs/VERIFICATION.md).
+Current 1.2.0 captures show the native preview at two times and the start of the settings screen on the API 34 emulator. See the [full native gallery](docs/SCREENSHOTS.md) and [verification limits](docs/VERIFICATION.md).
 
 ## Building and testing
 
@@ -101,7 +101,7 @@ python3 scripts/check-docs.py
 python3 scripts/check-privacy.py
 ```
 
-Owned option resolution and settings validation have 100% line and branch coverage. Android framework lifecycle, graphics APIs, and system screensaver selection are validated separately on the emulator. Read [building](docs/BUILDING.md), [testing](docs/TESTING.md), and [CI](docs/CI.md).
+Owned option resolution, settings validation and droplet simulation have 100% line and branch coverage. Android framework lifecycle, graphics APIs, and system screensaver selection are validated separately on the emulator. Read [building](docs/BUILDING.md), [testing](docs/TESTING.md), and [CI](docs/CI.md).
 
 ## Documentation
 
@@ -115,6 +115,7 @@ Owned option resolution and settings validation have 100% line and branch covera
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Device verification](docs/VERIFICATION.md)
 - [Current native gallery](docs/SCREENSHOTS.md)
+- [v1.2.0 release notes](docs/releases/v1.2.0.md)
 - [v1.1.0 release notes](docs/releases/v1.1.0.md)
 - [v1.0.0 release notes](docs/releases/v1.0.0.md)
 

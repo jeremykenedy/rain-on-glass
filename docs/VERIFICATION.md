@@ -1,5 +1,17 @@
 # Device verification
 
+## Version 1.2.0
+
+The production signed code 3 APK with SHA256 `8e6959003c98ad95405458b8aad4c224a62934f10d80e34c187e9872e0a3f52c` ran as the native PreviewActivity on a Google TV API 34 emulator. Two full resolution frames show rain positions changing over a detailed city scene. The initial native settings screen exposes the new rain and glass choices. After refreshing the bundled preview, the signed release APK is `80e33ce6031206477d381283e1a7ae4aa84d26ffbd8feb96021ca6b3d258ea1f`. Its DEX is byte identical to the reviewed native candidate, and the production signer is unchanged. See [current captures](SCREENSHOTS.md) and [provenance](../art/screenshots/v1.2.0-api34.json).
+
+The first candidate produced drops that were too small and excessive background blur. The current candidate increases droplet scale, reflections and visible runoff, and reduces the legacy Soft blur while retaining the stored setting. Lens rims still have a stylized appearance.
+
+Host checks passed for original options, every added provider choice, bounded droplets, merging, long pauses and condensation release. Gaussian blur tests cover solid colors, symmetric impulses and full resolution with blur None. Gradle check, actual source formatting and 100 percent line and branch coverage for pure options and simulation passed. The installer tests, privacy scan, documentation checks and signed build passed.
+
+Physical presentation speed, all glass and rain combinations, custom image import, full remote traversal and the DreamService flow for this renderer require final validation. The older checks below apply to 1.1.0.
+
+## Historical version 1.1.0
+
 ## 1.1.0 candidate
 
 The signed candidate was installed on emulator-5586, Google TV API 34, using the host GPU at a 1920x1080 logical output.

@@ -77,8 +77,51 @@ public final class SettingsActivity extends Activity {
         new String[] {"soft", "crisp", "random"},
         new String[] {"Soft", "Crisp", "Random"},
         "soft");
+    for (String[] option : RainSettings.OPTIONS) {
+      addChoice(
+          content, option[1], option[0], option[3].split("\\|"), option[4].split("\\|"), option[2]);
+    }
+    Button importBackground = new Button(this);
+    importBackground.setText("Choose your own background");
+    importBackground.setOnClickListener(
+        new View.OnClickListener() {
+          @Override
+          public void onClick(View view) {
+            try {
+              startActivityForResult(
+                  new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                      .setType("image/*")
+                      .addCategory(Intent.CATEGORY_OPENABLE),
+                  51);
+            } catch (android.content.ActivityNotFoundException missing) {
+              new android.app.AlertDialog.Builder(SettingsActivity.this)
+                  .setTitle("Custom background")
+                  .setMessage(
+                      "Copy a JPEG or PNG named background.jpg into "
+                          + getExternalFilesDir(null)
+                          + ". It is used the next time Preview or the screensaver starts.")
+                  .setPositiveButton("OK", null)
+                  .show();
+            }
+          }
+        });
+    content.addView(importBackground);
+    Button removeBackground = new Button(this);
+    removeBackground.setText("Use bundled background");
+    removeBackground.setOnClickListener(
+        new View.OnClickListener() {
+          @Override
+          public void onClick(View view) {
+            new java.io.File(getFilesDir(), "background.jpg").delete();
+            java.io.File external = getExternalFilesDir(null);
+            if (external != null) new java.io.File(external, "background.jpg").delete();
+            android.widget.Toast.makeText(SettingsActivity.this, "Bundled background selected", 0)
+                .show();
+          }
+        });
+    content.addView(removeBackground);
     CheckBox randomize = new CheckBox(this);
-    randomize.setText("Randomize all settings each time the screensaver starts");
+    randomize.setText("Randomize lighting, density, speed, glow and focus each start");
     randomize.setTextSize(18);
     randomize.setChecked(preferences.getBoolean("randomize_all", false));
     randomize.setOnCheckedChangeListener(
@@ -100,6 +143,81 @@ public final class SettingsActivity extends Activity {
         });
     content.addView(credits);
     setContentView(scroll);
+  }
+
+  @Override
+  protected void onActivityResult(int request, int result, Intent data) {
+    super.onActivityResult(request, result, data);
+    if (request != 51 || result != RESULT_OK || data == null || data.getData() == null) return;
+    final android.net.Uri uri = data.getData();
+    new Thread(
+            new Runnable() {
+              @Override
+              public void run() {
+                boolean saved = false;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                  java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+                  byte[] block = new byte[8192];
+                  int n;
+                  while ((n = in.read(block)) != -1) {
+                    if (bytes.size() + n > 16 * 1024 * 1024) throw new java.io.IOException();
+                    bytes.write(block, 0, n);
+                  }
+                  android.graphics.BitmapFactory.Options options =
+                      new android.graphics.BitmapFactory.Options();
+                  options.inJustDecodeBounds = true;
+                  byte[] encoded = bytes.toByteArray();
+                  android.graphics.BitmapFactory.decodeByteArray(
+                      encoded, 0, encoded.length, options);
+                  if (options.outWidth < 1
+                      || options.outHeight < 1
+                      || options.outWidth > 16000
+                      || options.outHeight > 16000) throw new java.io.IOException();
+                  int sample = 1;
+                  while (Math.max(options.outWidth, options.outHeight) / sample > 1920) sample *= 2;
+                  options.inJustDecodeBounds = false;
+                  options.inSampleSize = sample;
+                  android.graphics.Bitmap bitmap =
+                      android.graphics.BitmapFactory.decodeByteArray(
+                          encoded, 0, encoded.length, options);
+                  if (bitmap == null) throw new java.io.IOException();
+                  android.util.AtomicFile file =
+                      new android.util.AtomicFile(
+                          new java.io.File(getFilesDir(), "background.jpg"));
+                  java.io.FileOutputStream out = file.startWrite();
+                  try {
+                    if (!bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 94, out))
+                      throw new java.io.IOException();
+                    file.finishWrite(out);
+                  } catch (java.io.IOException error) {
+                    file.failWrite(out);
+                    throw error;
+                  } finally {
+                    bitmap.recycle();
+                  }
+                  saved = true;
+                } catch (java.io.IOException | RuntimeException failure) {
+                }
+                final boolean success = saved;
+                runOnUiThread(
+                    new Runnable() {
+                      @Override
+                      public void run() {
+                        if (isFinishing() || isDestroyed()) return;
+                        new android.app.AlertDialog.Builder(SettingsActivity.this)
+                            .setTitle("Custom background")
+                            .setMessage(
+                                success
+                                    ? "Background saved. Open Preview to see it."
+                                    : "Choose a readable image smaller than 16 MB. Your current background is kept.")
+                            .setPositiveButton("OK", null)
+                            .show();
+                      }
+                    });
+              }
+            },
+            "rain-background-import")
+        .start();
   }
 
   private void addChoice(

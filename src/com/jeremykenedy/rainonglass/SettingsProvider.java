@@ -84,6 +84,9 @@ public final class SettingsProvider extends ContentProvider {
           "true|false",
           false
         });
+    for (String[] option : RainSettings.OPTIONS) {
+      cursor.addRow(new Object[] {option[0], option[1], "choice", option[2], option[3], false});
+    }
     return cursor;
   }
 
@@ -99,6 +102,9 @@ public final class SettingsProvider extends ContentProvider {
         new Object[] {
           "randomize_all", Boolean.toString(preferences.getBoolean("randomize_all", false))
         });
+    for (String[] option : RainSettings.OPTIONS) {
+      cursor.addRow(new Object[] {option[0], preferences.getString(option[0], option[2])});
+    }
     return cursor;
   }
 

@@ -1,20 +1,15 @@
 # Native screenshots
 
-These images show the frozen 1.1.0/code 2 APK, SHA-256 `ca700f7717ed7d5e5aae1aa26da0615805a55cd8e0e8c066db81e69941aaf730`. The first row is a physical Fire TV AFTDEC012E/API 30; the credits and settings row is a Google TV API 34 emulator. All captures are 1920x1080.
+These 1920x1080 captures show Rain on Glass 1.2.0, code 3, running on a Google TV API 34 emulator. They show the Night, A handful, Steady, Soft, Shower and Clear choices. The later sample shows drops in different positions.
 
 <table>
   <tr>
-    <td><img src="../art/screenshots/physical-night-preview.png" alt="Night downpour on the physical Fire TV" width="320"></td>
-    <td><img src="../art/screenshots/physical-overcast-dream.png" alt="Overcast light rain in the physical selected DreamService" width="320"></td>
-    <td><img src="../art/screenshots/credits-api34-settings.png" alt="Current settings and offline credits route on API 34" width="320"></td>
-  </tr>
-  <tr>
-    <td><img src="../art/screenshots/credits-api34-credits.png" alt="Bundled offline NOTICE and credits" width="320"></td>
-    <td><img src="../art/screenshots/credits-api34-license-end.png" alt="Full Apache license scrolled to its end and focused Close button" width="320"></td>
-    <td></td>
+    <td><img src="../art/screenshots/rain-preview-v1.2.0-code3-api34.png" alt="Refractive rain and runoff over the night city" width="320"></td>
+    <td><img src="../art/screenshots/rain-later-v1.2.0-code3-api34.png" alt="The rain scene later with drops in different positions" width="320"></td>
+    <td><img src="../art/screenshots/rain-settings-v1.2.0-code3-api34.png" alt="The first rain and glass controls in native settings" width="320"></td>
   </tr>
 </table>
 
-Credits, the complete license, Preview and Back were exercised with a D-pad. No network is required.
+The captures establish visible droplets, preserved city detail and movement between frames. They do not establish measured frame rate, all option combinations, custom image import or physical TV performance. Lens edges retain a stylized appearance.
 
-[Physical provenance](../art/screenshots/physical-fire-tv.json), [API 34 provenance](../art/screenshots/credits-api34.json) and [verification](VERIFICATION.md) distinguish native workflow proof from physical performance and untested platforms.
+[Capture provenance](../art/screenshots/v1.2.0-api34.json) records the tested APK and image hashes. See [configuration](CONFIGURATION.md) for all sixteen settings and [verification](VERIFICATION.md) for current limits and historical 1.1.0 physical evidence.

@@ -1,0 +1,16 @@
+{
+  "version": "1.2.0",
+  "version_code": 3,
+  "capture_apk_sha256": "8e6959003c98ad95405458b8aad4c224a62934f10d80e34c187e9872e0a3f52c",
+  "platform": "Google TV API34 emulator",
+  "size": [
+    1920,
+    1080
+  ],
+  "screenshots": {
+    "rain-preview-v1.2.0-code3-api34.png": "60ae83e268737dfa57905d19ea9309f0bf2efc662d78118feab1b4458d9c437a",
+    "rain-later-v1.2.0-code3-api34.png": "f38ca492e2984de7b2ac99ba5eb4a113dba0288730dce09e773661e9d0fd4bb1",
+    "rain-settings-v1.2.0-code3-api34.png": "b9358e9cbb35fe25fdf5c6946d6b15d588e3a6ed586e1cdbfb5fedc210c4ddee"
+  },
+  "limits": "Native preview and initial settings captures. No physical device timing, custom import or complete remote menu traversal established by these captures."
+}

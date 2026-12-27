@@ -12,7 +12,7 @@ public final class SettingsValues {
     if ("city_glow".equals(key)) return oneOf(value, "off", "on", "random");
     if ("focus".equals(key)) return oneOf(value, "soft", "crisp", "random");
     if ("randomize_all".equals(key)) return oneOf(value, "true", "false");
-    return false;
+    return RainSettings.supports(key, value);
   }
 
   private static boolean oneOf(String value, String... allowed) {
